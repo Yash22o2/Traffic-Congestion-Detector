@@ -2,13 +2,13 @@
   
 # 🚦 Traffic Congestion Detector
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![YOLOv8](https://img.shields.io/badge/YOLOv8-00FFFF?style=for-the-badge&logo=yolo&logoColor=black)](https://github.com/ultralytics/ultralytics)
-[![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
-[![Roboflow](https://img.shields.io/badge/Roboflow-Annotation-purple?style=for-the-badge)](https://roboflow.com/)
-[![Machine Learning](https://img.shields.io/badge/Machine_Learning-Deep_Learning-ff69b4?style=for-the-badge)]()
-[![Model Fine-Tuning](https://img.shields.io/badge/Model_Fine--Tuning-GPU_Trained-orange?style=for-the-badge)]()
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=2B5B84)](https://www.python.org/)
+[![Machine Learning](https://img.shields.io/badge/Machine_Learning-Deep_Learning-FF69B4?style=for-the-badge&labelColor=D81B60)]()
+[![YOLOv8](https://img.shields.io/badge/YOLOv8-00FFFF?style=for-the-badge&logo=yolo&logoColor=black&labelColor=00CCCC)](https://github.com/ultralytics/ultralytics)
+[![FINE-TUNING](https://img.shields.io/badge/FINE--TUNING-GPU_Trained-FF8C00?style=for-the-badge&labelColor=E65100)]()
+[![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white&labelColor=311B92)](https://opencv.org/)
+[![Roboflow](https://img.shields.io/badge/Roboflow-Annotation-9333EA?style=for-the-badge&labelColor=6B21A8)](https://roboflow.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white&labelColor=C62828)](https://streamlit.io/)
 
 **Real-time Traffic Congestion Detection and Analysis tailored for Indian Roads**
 
@@ -34,33 +34,19 @@ To solve this, I completely bypassed generic pre-trained weights for deployment 
 
 ## 📈 Project Methodology & Architecture
 
-The following flowchart illustrates the end-to-end pipeline, from raw data collection to a production-ready application. 
+The following flowchart illustrates the end-to-end pipeline, from raw data collection to a production-ready application. To ensure the model wasn't just memorizing specific traffic camera angles (overfitting), a form of validation strategy conceptually similar to **K-Fold Cross Validation** was used so the model generalizes well across unseen traffic conditions and lighting.
 
 ```mermaid
 flowchart TD
-    A[🎥 Data Collection\nYouTube, Web, Local Roads] --> B[🏷️ Data Annotation\nRoboflow Custom Dataset]
-    B --> C[⚙️ Preprocessing & Augmentation\nContrast, Mosaic, Bounding Box adjustments]
-    C --> D[✂️ Data Splitting\nTrain, Validation & Test sets]
-    D --> E[🧠 Model Selection\nUltralytics YOLOv8m Base]
-    
-    E --> F[🔥 GPU Fine-Tuning\n2 Days of Training]
-    F -.->|Advanced Technique Added| G((🔄 K-Fold Cross Validation\nFor Robustness))
-    G -.-> F
-    
-    F --> H[📊 Evaluation & Optimization\nHyperparameter Tuning for Precision/Recall]
-    H --> I[🚀 Deployment\nStreamlit Web Interface]
-    I --> J[🚦 PCU Scoring & Traffic Classification]
-
-    style A fill:#4285F4,stroke:#fff,stroke-width:2px,color:#fff
-    style B fill:#9b59b6,stroke:#fff,stroke-width:2px,color:#fff
-    style F fill:#E67C73,stroke:#fff,stroke-width:2px,color:#fff
-    style I fill:#F4B400,stroke:#fff,stroke-width:2px,color:#fff
-    style J fill:#0F9D58,stroke:#fff,stroke-width:2px,color:#fff
-    style G fill:#ff9900,stroke:#333,stroke-width:2px,color:#fff,stroke-dasharray: 5 5
+    A[Data Collection] --> B[Roboflow Annotation]
+    B --> C[Preprocessing & Augmentation]
+    C --> D[Data Splitting]
+    D --> E[YOLOv8m Base Model]
+    E --> F[GPU Fine-Tuning]
+    F --> H[Evaluation & Tuning]
+    H --> I[Streamlit Deployment]
+    I --> J[Traffic Classification]
 ```
-
-### *Advanced Technique Highlight: K-Fold Cross Validation*
-*(Note: To ensure the model wasn't just memorizing specific traffic camera angles (overfitting), a form of validation strategy conceptually similar to **K-Fold Cross Validation** ensures the model generalizes well across completely unseen traffic conditions and lighting.)*
 
 ---
 
